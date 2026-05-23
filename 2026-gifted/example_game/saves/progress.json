@@ -1,0 +1,37 @@
+{
+  "player": {
+    "name": "생존자",
+    "hp": 50,
+    "max_hp": 50,
+    "level": 1,
+    "xp": 0,
+    "gun": "낡은 권총"
+  },
+  "location": "lobby",
+  "inventory": [
+    "낡은 권총",
+    "구급상자",
+    "권총 탄약"
+  ],
+  "flags": {},
+  "affection": {},
+  "battle": null,
+  "journal": [
+    "버려진 시설 안으로 들어왔다."
+  ],
+  "character_history": {},
+  "turn": 0,
+  "world_items": {
+    "lobby": [
+      "권총 탄약"
+    ],
+    "hall": [
+      "구급상자"
+    ],
+    "lab": [],
+    "square": [],
+    "storage": [],
+    "forest": []
+  },
+  "defeated_enemies": []
+}

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>전투</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+
+  <body>
+    <div class="starfield" aria-hidden="true"></div>
+
+    <main class="game-shell">
+
+      <!-- 전투 정보 패널 -->
+      <section class="left-panel">
+
+        <header class="brand">
+          <div class="archive-mark" aria-hidden="true">⚔</div>
+
+          <p>Combat Arena</p>
+
+          <h1>전투</h1>
+
+          <div id="api-status" class="status">
+            시스템 연결 확인 중
+          </div>
+        </header>
+
+        <!-- 임무 상태 -->
+        <section class="panel-block objective-block">
+          <div class="panel-title">임무 상태</div>
+          <p id="objective" class="objective">-</p>
+        </section>
+
+        <!-- 플레이어 -->
+        <section class="panel-block vitals">
+
+          <div class="panel-title">전투원 상태</div>
+
+          <div class="hp-row">
+            <span class="hp-label">체력</span>
+
+            <div class="hp-bar">
+              <div id="hp-fill" class="hp-fill"></div>
+            </div>
+
+            <strong id="hp">-</strong>
+          </div>
+
+          <div class="stat-grid">
+
+            <div>
+              <span>레벨</span>
+              <strong id="level">-</strong>
+            </div>
+
+            <div>
+              <span>경험치</span>
+              <strong id="xp">-</strong>
+            </div>
+
+            <div>
+              <span>턴</span>
+              <strong id="turn">-</strong>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- 전장 위치 -->
+        <section class="panel-block">
+
+          <div class="panel-title">전장 위치</div>
+
+          <h2 id="room-name">-</h2>
+
+          <p id="room-desc">-</p>
+
+          <div id="exits" class="chips"></div>
+
+        </section>
+
+
+
+
+        <!-- 장비 -->
+        <section class="panel-block">
+
+          <div class="panel-title">장비</div>
+
+          <div id="inventory" class="chips"></div>
+
+        </section>
+
+      </section>
+
+      <!-- 중앙 전투 콘솔 -->
+      <section class="chat-panel">
+
+        <header class="chat-header">
+
+          <div>
+            <p>Battle Command Console</p>
+            <h2>명령을 입력하세요</h2>
+          </div>
+
+          <span class="gm-badge">
+            전장 관제 LLM
+          </span>
+
+        </header>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="chat-form" class="composer">
+
+          <div class="quick-actions" id="quick-actions"></div>
+
+          <div class="composer-row">
+
+            <input
+              id="user-input"
+              autocomplete="off"
+              placeholder="이동, 공격, 조사 등 전투 명령 입력"
+            />
+
+            <button id="send-button" type="submit">
+              실행
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- 전투 로그 패널 -->
+      <aside class="right-panel">
+
+        <!-- 작전 기록 -->
+        <section class="panel-block">
+
+          <div class="panel-title">작전 기록</div>
+
+          <ol id="journal" class="journal"></ol>
+
+        </section>
+
+        <!-- 전투 -->
+        <section class="panel-block battle-box">
+
+          <div class="panel-title">교전 대상</div>
+
+          <div id="battle">
+            감지된 적 없음
+          </div>
+
+        </section>
+
+        <!-- 시스템 로그 -->
+        <section class="panel-block">
+
+          <div class="tools-header">
+
+            <div class="panel-title">
+              전투 시스템 로그
+            </div>
+
+            <button id="reset-button" type="button">
+              재시작
+            </button>
+
+          </div>
+
+          <div id="tool-calls" class="tool-calls"></div>
+
+          <details class="schema-details">
+            <summary>도구 스키마</summary>
+            <pre id="tool-schema"></pre>
+          </details>
+
+        </section>
+
+      </aside>
+
+    </main>
+
+    <div id="clear-overlay" class="clear-overlay" aria-hidden="true">
+      <div class="clear-burst" aria-hidden="true"></div>
+      <div class="clear-rings" aria-hidden="true"></div>
+      <div class="clear-sparks" aria-hidden="true"></div>
+      <div class="clear-content">
+        <p class="clear-kicker">MISSION COMPLETE</p>
+        <p class="clear-congrats">축하합니다</p>
+        <h2>클리어했습니다.</h2>
+        <button id="clear-restart-button" type="button">재시작</button>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
